@@ -17,7 +17,6 @@ services:
             SERVER_HOST: 0.0.0.0
             SERVER_PORT: 8000
             DATABASE_URL: 'postgres://postgres@pgsql/laravel'
-            REDIS_URL: 'redis://valkey:6379'
             # Inside the project mount, so the cache survives rebuilds and stays apart from host builds.
             CARGO_HOME: /var/www/html/storage/docker/cargo
             CARGO_TARGET_DIR: /var/www/html/storage/docker/target
@@ -29,8 +28,6 @@ services:
             - movie-snob
         depends_on:
             pgsql:
-                condition: service_healthy
-            valkey:
                 condition: service_healthy
 
     pgsql:
@@ -48,19 +45,6 @@ services:
             - movie-snob
         healthcheck:
             test: ['CMD', 'pg_isready', '-q', '-d', 'laravel', '-U', 'postgres']
-            retries: 3
-            timeout: 5s
-
-    valkey:
-        image: 'valkey/valkey:alpine'
-        ports:
-            - '${FORWARD_VALKEY_PORT:-6379}:6379'
-        volumes:
-            - './storage/docker/valkey:/data'
-        networks:
-            - movie-snob
-        healthcheck:
-            test: ['CMD', 'valkey-cli', 'ping']
             retries: 3
             timeout: 5s
 

@@ -4,7 +4,7 @@ use laravel::config::{self, Env};
 #[config::section]
 fn app(env: &Env) -> App {
     App {
-        name: "Tercénima".to_owned(),
+        name: "Movie Snob".to_owned(),
         ..App::from_env(env)
     }
 }
