@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import './kanagawa.css';
+@import './fonts.css';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --font-sans:
+        'Karla', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-serif: 'Halibut', ui-serif, Georgia, serif;
+}

@@ -1,0 +1,52 @@
+@font-face {
+    font-family: 'Halibut';
+    src: url('../fonts/Halibut-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-stretch: 100%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Halibut';
+    src: url('../fonts/Halibut-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-stretch: 100%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Halibut';
+    src: url('../fonts/Halibut-CondensedThin.woff2') format('woff2');
+    font-weight: 100;
+    font-stretch: 75%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Halibut';
+    src: url('../fonts/Halibut-CondensedRegular.woff2') format('woff2');
+    font-weight: 400;
+    font-stretch: 75%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Halibut';
+    src: url('../fonts/Halibut-ExpandedThin.woff2') format('woff2');
+    font-weight: 100;
+    font-stretch: 125%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Halibut';
+    src: url('../fonts/Halibut-ExpandedRegular.woff2') format('woff2');
+    font-weight: 400;
+    font-stretch: 125%;
+    font-display: swap;
+}
+
+/* Halibut ships only 100 and 400; without this, heavier weights render as a smeared faux bold. */
+.font-serif {
+    font-synthesis-weight: none;
+}

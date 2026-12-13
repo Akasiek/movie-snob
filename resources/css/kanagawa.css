@@ -1,0 +1,155 @@
+/* Kanagawa palette from thesimonho/kanagawa-paper (palette_colors.md), names converted to kebab-case. */
+@theme {
+    --color-autumn-green: #76946a;
+    --color-autumn-red: #c34043;
+    --color-autumn-yellow: #dca561;
+
+    --color-boat-yellow-1: #938056;
+    --color-boat-yellow-2: #c0a36e;
+
+    --color-canvas-aqua-1: #5c8388;
+    --color-canvas-ash-1: #536053;
+    --color-canvas-blue-1: #6c828c;
+    --color-canvas-blue-2: #5a7380;
+    --color-canvas-blue-3: #496572;
+    --color-canvas-blue-4: #445c69;
+    --color-canvas-blue-5: #31444f;
+    --color-canvas-cyan-1: #3e794e;
+    --color-canvas-gray-1: #92928b;
+    --color-canvas-gray-2: #77746c;
+    --color-canvas-gray-3: #616569;
+    --color-canvas-green-1: #6a7d66;
+    --color-canvas-green-2: #667659;
+    --color-canvas-green-3: #828e77;
+    --color-canvas-orange-1: #a1805e;
+    --color-canvas-orange-2: #8d6d59;
+    --color-canvas-pink-1: #947992;
+    --color-canvas-pink-2: #a297a2;
+    --color-canvas-pink-3: #b2acb2;
+    --color-canvas-red-1: #a36360;
+    --color-canvas-teal-1: #6a7893;
+    --color-canvas-violet-1: #656c8b;
+    --color-canvas-violet-2: #8287a0;
+    --color-canvas-white-1: #cbc8bc;
+    --color-canvas-white-2: #d1cfc5;
+    --color-canvas-white-3: #d8d8d2;
+    --color-canvas-white-4: #e1e1de;
+    --color-canvas-white-5: #e6e6e3;
+    --color-canvas-white-6: #ecece8;
+    --color-canvas-yellow-1: #91825e;
+    --color-canvas-yellow-2: #978d74;
+
+    --color-carp-yellow: #e6c384;
+    --color-crystal-blue: #7e9cd8;
+
+    --color-dragon-aqua: #8ea49e;
+    --color-dragon-ash: #737c73;
+    --color-dragon-black-0: #0d0c0c;
+    --color-dragon-black-1: #12120f;
+    --color-dragon-black-2: #1d1c19;
+    --color-dragon-black-3: #181616;
+    --color-dragon-black-4: #282727;
+    --color-dragon-black-5: #393836;
+    --color-dragon-black-6: #625e5a;
+    --color-dragon-blue: #658594;
+    --color-dragon-blue-2: #859fac;
+    --color-dragon-blue-3: #708e9e;
+    --color-dragon-blue-4: #5d7a88;
+    --color-dragon-blue-5: #435965;
+    --color-dragon-gray: #a6a69c;
+    --color-dragon-gray-2: #9e9b93;
+    --color-dragon-gray-3: #7a8382;
+    --color-dragon-green: #699469;
+    --color-dragon-green-2: #8a9a7b;
+    --color-dragon-green-3: #717e67;
+    --color-dragon-orange: #b6927b;
+    --color-dragon-orange-2: #9d7665;
+    --color-dragon-pink: #a292a3;
+    --color-dragon-red: #c4746e;
+    --color-dragon-teal: #949fb5;
+    --color-dragon-violet: #8992a7;
+    --color-dragon-white: #c5c9c5;
+    --color-dragon-yellow: #c4b28a;
+
+    --color-fuji-gray: #727169;
+    --color-fuji-white: #dcd7ba;
+    --color-katana-gray: #717c7c;
+    --color-light-blue: #a3d4d5;
+
+    --color-lotus-aqua: #597b75;
+    --color-lotus-aqua-2: #5e857a;
+    --color-lotus-blue-1: #c7d7e0;
+    --color-lotus-blue-2: #b5cbd2;
+    --color-lotus-blue-3: #9fb5c9;
+    --color-lotus-blue-4: #4d699b;
+    --color-lotus-blue-5: #5d57a3;
+    --color-lotus-cyan: #d7e3d8;
+    --color-lotus-gray: #dcd7ba;
+    --color-lotus-gray-2: #716e61;
+    --color-lotus-gray-3: #8a8980;
+    --color-lotus-green: #6f894e;
+    --color-lotus-green-2: #6e915f;
+    --color-lotus-green-3: #b7d0ae;
+    --color-lotus-ink-0: #3d3d5e;
+    --color-lotus-ink-1: #545464;
+    --color-lotus-ink-2: #43436c;
+    --color-lotus-orange: #cc6d00;
+    --color-lotus-orange-2: #e98a00;
+    --color-lotus-pink: #b35b79;
+    --color-lotus-red: #c84053;
+    --color-lotus-red-2: #d7474b;
+    --color-lotus-red-3: #e82424;
+    --color-lotus-red-4: #d9a594;
+    --color-lotus-teal-1: #4e8ca2;
+    --color-lotus-teal-2: #6693bf;
+    --color-lotus-teal-3: #5a7785;
+    --color-lotus-violet-1: #a09cac;
+    --color-lotus-violet-2: #766b90;
+    --color-lotus-violet-3: #c9cbd1;
+    --color-lotus-violet-4: #624c83;
+    --color-lotus-white-0: #d5cea3;
+    --color-lotus-white-1: #dcd5ac;
+    --color-lotus-white-2: #e5ddb0;
+    --color-lotus-white-3: #f2ecbc;
+    --color-lotus-white-4: #e7dba0;
+    --color-lotus-white-5: #e4d794;
+    --color-lotus-yellow: #77713f;
+    --color-lotus-yellow-2: #836f4a;
+    --color-lotus-yellow-3: #de9800;
+    --color-lotus-yellow-4: #f9d791;
+
+    --color-old-white: #c8c093;
+    --color-oni-violet: #957fb8;
+    --color-oni-violet-2: #b8b4d0;
+    --color-peach-red: #ff5d62;
+    --color-ronin-yellow: #ff9e3b;
+    --color-sakura-pink: #d27e99;
+    --color-samurai-red: #e82424;
+
+    --color-spring-blue: #7fb4ca;
+    --color-spring-green: #98bb6c;
+    --color-spring-violet-1: #938aa9;
+    --color-spring-violet-2: #9cabca;
+
+    --color-sumi-ink-n1: #0f0f15;
+    --color-sumi-ink-0: #16161d;
+    --color-sumi-ink-1: #181820;
+    --color-sumi-ink-2: #1a1a22;
+    --color-sumi-ink-3: #1f1f28;
+    --color-sumi-ink-4: #2a2a37;
+    --color-sumi-ink-5: #363646;
+    --color-sumi-ink-6: #54546d;
+
+    --color-surimi-orange: #ffa066;
+
+    --color-wave-aqua-1: #6a9589;
+    --color-wave-aqua-2: #7aa89f;
+    --color-wave-blue-1: #223249;
+    --color-wave-blue-2: #2d4f67;
+    --color-wave-red: #e46876;
+
+    --color-winter-blue: #252535;
+    --color-winter-green: #2b3328;
+    --color-winter-red: #43242b;
+    --color-winter-yellow: #49443c;
+}
