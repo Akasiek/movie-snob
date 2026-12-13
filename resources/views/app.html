@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=karla:200,300,400,500,600,700,800&display=swap">
 
         {{ vite("resources/js/app.ts", "resources/js/pages/" ~ page.component ~ ".vue") }}
         {{ inertia_head }}
     </head>
-    <body class="antialiased bg-canvas-white-6 dark:bg-dragon-black-2 text-dragon-black-1 dark:text-canvas-white-5 border-dragon-black-1 dark:border-canvas-white-5">
+    <body class="antialiased">
         {{ inertia }}
     </body>
 </html>

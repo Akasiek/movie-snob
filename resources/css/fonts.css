@@ -47,6 +47,6 @@
 }
 
 /* Halibut ships only 100 and 400; without this, heavier weights render as a smeared faux bold. */
-.font-serif {
+.font-heading {
     font-synthesis-weight: none;
 }

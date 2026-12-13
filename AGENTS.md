@@ -1,6 +1,6 @@
 # Laravel for Rust Application
 
-This is a full-stack Laravel for Rust application with an Inertia + Vue 3 + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Rust application with an Inertia + Vue 3 + TypeScript + Tailwind + shadcn-vue frontend.
 
 ## Project Layout
 
@@ -14,6 +14,8 @@ This is a full-stack Laravel for Rust application with an Inertia + Vue 3 + Type
 - `src/events/` & `src/listeners/` — Application events and listeners.
 - `database/migrations/` — SQL migrations.
 - `resources/js/pages/` — Inertia Vue page components.
+- `resources/js/layouts/AppLayout.vue` — Default layout for every page (set in `resources/js/app.ts`).
+- `resources/js/components/ui/` — shadcn-vue components (generated, owned by the app).
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands
@@ -32,6 +34,7 @@ This is a full-stack Laravel for Rust application with an Inertia + Vue 3 + Type
 - Check sibling files before adding new code and match the application's existing patterns. Be disciplined about creating new folders—organize cleanly by domain, keep a model's factory and policy in the same file as the model, and group small sets of events or listeners together rather than splitting every type into its own file.
 - Keep handlers lean and resource-oriented, using standard CRUD actions (`index`, `show`, `create`, `store`, `edit`, `update`, `destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler module rather than adding custom verb functions to an existing resource.
 - Write expressive, direct, idiomatic Rust. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
+- Build UI from shadcn-vue components: add them with `pnpm dlx shadcn-vue@latest add <component>` instead of hand-writing equivalents, and style with the theme tokens in `resources/css/app.css` (`bg-background`, `text-muted-foreground`, etc.), not raw colors. The app is dark-only (`class="dark"` on `<html>`).
 - Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`app.get`, `app.post`, etc.) with subsystem fakes (`queue::fake`, `mail::fake`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
 
 ## Skills

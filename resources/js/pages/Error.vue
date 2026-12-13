@@ -13,17 +13,15 @@ const customMsg: Record<number, string> = {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center px-6">
-    <main class="flex flex-col items-center gap-5">
-      <h1 class="font-serif text-5xl">
-        {{ customMsg[error.status] ?? error.message }}
-      </h1>
+  <div class="flex flex-col items-center gap-5 py-24 text-center">
+    <h1 class="font-heading text-5xl tracking-tight">
+      {{ customMsg[error.status] ?? error.message }}
+    </h1>
 
-      <hr class="w-24 border-t border-dragon-black-1/50 dark:border-canvas-white-5/50" />
+    <hr class="w-24" />
 
-      <p>
-        {{ error.status }}
-      </p>
-    </main>
+    <p class="text-muted-foreground">
+      {{ error.status }}
+    </p>
   </div>
 </template>
