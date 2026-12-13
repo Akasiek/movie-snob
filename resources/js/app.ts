@@ -1,10 +1,11 @@
 import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import AppLayout from './layouts/AppLayout.vue';
+import AuthLayout from './layouts/AuthLayout.vue';
 
 void createInertiaApp({
     serverHead: true,
-    layout: () => AppLayout,
+    layout: (name) => (name.startsWith('auth/') ? AuthLayout : AppLayout),
     progress: {
         color: '#fafafa',
     },
