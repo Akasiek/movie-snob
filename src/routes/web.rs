@@ -2,11 +2,13 @@ use laravel::auth::Authenticate;
 use laravel::http::middleware::PreventRequestForgery;
 use laravel::prelude::*;
 
-use crate::http::handlers::{settings, welcome};
+use crate::http::handlers::{movies, settings, welcome};
 use crate::routes::auth;
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
+    route.get("/movies", movies::index);
+    route.get("/movies/{tmdb_id}", movies::show);
 
     auth::routes(route);
 

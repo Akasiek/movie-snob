@@ -45,6 +45,13 @@ pub struct MovieDetails {
     pub credits: Credits,
 }
 
+impl MovieDetails {
+    /// TMDB sends an empty string for movies without a known release date.
+    pub fn release_year(&self) -> Option<i32> {
+        self.release_date.get(..4)?.parse().ok()
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Genre {
     pub id: u64,
