@@ -2,13 +2,12 @@
 import { StarIcon } from '@lucide/vue';
 import { ref } from 'vue';
 
-const props = defineProps<{
+defineProps<{
   name: string;
-  defaultValue?: number;
   invalid?: boolean;
 }>();
 
-const selected = ref(props.defaultValue ?? 0);
+const selected = defineModel<number>({ default: 0 });
 const hovered = ref(0);
 
 const isFilled = (star: number) => star <= (hovered.value || selected.value);
