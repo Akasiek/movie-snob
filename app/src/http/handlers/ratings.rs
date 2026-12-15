@@ -17,6 +17,8 @@ pub struct UpdateRating {
     score: i16,
     #[validate(max_length(5000))]
     review: Option<String>,
+    #[serde(default)]
+    has_spoilers: bool,
 }
 
 pub async fn update(
@@ -60,6 +62,7 @@ pub struct RatingCard {
     movie: Movie,
     score: i16,
     review: Option<String>,
+    has_spoilers: bool,
     created_at: Timestamp,
 }
 
@@ -71,6 +74,7 @@ impl From<Rating> for RatingCard {
             movie: (*rating.movie).clone(),
             score: rating.score,
             review: rating.review,
+            has_spoilers: rating.has_spoilers,
             created_at: rating.created_at,
         }
     }

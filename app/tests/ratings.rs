@@ -62,6 +62,39 @@ async fn rating_again_updates_the_same_rating(app: Application) -> laravel::Resu
 }
 
 #[laravel::test]
+async fn reviews_can_be_flagged_as_spoilers(app: Application) -> laravel::Result<()> {
+    let _http = fake_tmdb();
+    let user = User::factory().create().await?;
+
+    app.put("/movies/603/rating")
+        .acting_as(&user)
+        .from("/movies/603")
+        .form([("score", "8"), ("review", "Neo is the One."), ("has_spoilers", "on")])
+        .await
+        .assert_redirect_back_without_errors();
+
+    app.assert_database_has("ratings", json!({ "user_id": user.id, "has_spoilers": true }))
+        .await;
+    app.get("/movies/603")
+        .await
+        .assert_inertia()
+        .equals("ratings.data.0.has_spoilers", true);
+
+    // Browsers omit an unchecked checkbox, so a missing field clears the flag.
+    app.put("/movies/603/rating")
+        .acting_as(&user)
+        .from("/movies/603")
+        .form([("score", "8"), ("review", "Great movie.")])
+        .await
+        .assert_redirect_back_without_errors();
+
+    app.assert_database_has("ratings", json!({ "user_id": user.id, "has_spoilers": false }))
+        .await;
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn invalid_ratings_are_rejected(app: Application) -> laravel::Result<()> {
     let _http = fake_tmdb();
     let user = User::factory().create().await?;

@@ -4,6 +4,7 @@ export type Rating = {
     movie_id: number;
     score: number;
     review: string | null;
+    has_spoilers: boolean;
     created_at: string;
     updated_at: string;
 };
@@ -24,6 +25,7 @@ export type RatingCard = {
     };
     score: number;
     review: string | null;
+    has_spoilers: boolean;
     created_at: string;
 };
 

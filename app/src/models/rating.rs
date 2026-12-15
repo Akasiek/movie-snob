@@ -11,6 +11,7 @@ pub struct Rating {
     pub movie_id: u64,
     pub score: i16,
     pub review: Option<String>,
+    pub has_spoilers: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 
@@ -36,6 +37,7 @@ impl RatingFactory {
             movie: Movie::factory(),
             score: fake.number(1..=10i16),
             review: Some(fake.paragraph()),
+            has_spoilers: false,
         })
     }
 }
