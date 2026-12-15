@@ -104,6 +104,15 @@ pub async fn search_movies(query: &str, page: u32) -> laravel::Result<SearchResu
     .await
 }
 
+pub async fn trending_movies() -> laravel::Result<Vec<MovieSummary>> {
+    cache::remember("tmdb:trending:week", 6.hours(), async || {
+        let trending: SearchResults = tmdb().get("/trending/movie/week").await?.json()?;
+
+        Ok(trending.results)
+    })
+    .await
+}
+
 pub async fn movie_details(tmdb_id: u64) -> laravel::Result<MovieDetails> {
     cache::remember(&format!("tmdb:movie:{tmdb_id}"), 1.day(), async || {
         let details = tmdb()

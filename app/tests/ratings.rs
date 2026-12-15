@@ -231,6 +231,7 @@ async fn unknown_profiles_are_not_found(app: Application) {
 
 #[laravel::test]
 async fn the_home_page_shows_the_latest_ratings_first(app: Application) -> laravel::Result<()> {
+    let _http = client::fake().with("api.themoviedb.org/*", support::search_response());
     let movie = create!(Movie::factory() { title: "Older" }).await?;
     create!(Rating::factory() { movie: &movie }).await?;
     app.travel(1.hours());

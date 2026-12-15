@@ -40,6 +40,21 @@ async fn search_results_are_cached(_app: Application) -> laravel::Result<()> {
 }
 
 #[laravel::test]
+async fn trending_movies_are_cached(_app: Application) -> laravel::Result<()> {
+    let http = client::fake()
+        .with("api.themoviedb.org/3/trending/movie/week*", search_response())
+        .prevent_stray_requests();
+
+    let movies = tmdb::trending_movies().await?;
+    tmdb::trending_movies().await?;
+
+    assert_eq!(movies[0].title, "The Matrix");
+    http.assert_sent_count(1);
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn details_include_credits(_app: Application) -> laravel::Result<()> {
     let http = client::fake()
         .with("api.themoviedb.org/3/movie/603*", details_response())
