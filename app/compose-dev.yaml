@@ -41,7 +41,8 @@ services:
             # Matches the passwordless DATABASE_URL in .env.example. Dev only.
             POSTGRES_HOST_AUTH_METHOD: trust
         volumes:
-            - './storage/docker/pgsql:/var/lib/postgresql'
+            # A named volume: a root-owned data folder in the project breaks Cargo's package scan.
+            - 'pgsql:/var/lib/postgresql'
         networks:
             - movie-snob
         healthcheck:
@@ -52,3 +53,6 @@ services:
 networks:
     movie-snob:
         driver: bridge
+
+volumes:
+    pgsql:
