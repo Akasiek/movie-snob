@@ -3,6 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 const props = defineProps<{
+  id?: string;
   name: string;
   label: string;
   error?: string;
@@ -12,7 +13,8 @@ const props = defineProps<{
   readonly?: boolean;
 }>();
 
-const id = `field-${props.name}`;
+// Pass `id` when two forms on one page share a field name.
+const id = props.id ?? `field-${props.name}`;
 </script>
 
 <template>

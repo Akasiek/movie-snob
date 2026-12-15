@@ -58,5 +58,30 @@ const page = usePage();
         <Button type="submit" class="justify-self-start" :disabled="processing">Update password</Button>
       </Form>
     </SettingsSection>
+
+    <SettingsSection
+      title="Delete account"
+      description="Permanently deletes your account with all your ratings, reviews, likes and comments. This can't be undone."
+    >
+      <Form
+        action="/settings/account"
+        method="delete"
+        :reset-on-error="['current_password']"
+        class="grid gap-6"
+        #default="{ errors, processing }"
+      >
+        <FormField
+          id="delete-account-password"
+          name="current_password"
+          label="Current password"
+          type="password"
+          autocomplete="current-password"
+          :error="errors.current_password"
+        />
+        <Button type="submit" variant="destructive" class="justify-self-start" :disabled="processing">
+          Delete account
+        </Button>
+      </Form>
+    </SettingsSection>
   </div>
 </template>

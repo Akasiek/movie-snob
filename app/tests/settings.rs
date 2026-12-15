@@ -1,4 +1,4 @@
-use app::models::User;
+use app::models::{Rating, ReviewComment, ReviewLike, User};
 use laravel::model::create;
 use laravel::testing::prelude::*;
 
@@ -11,6 +11,10 @@ async fn guests_are_sent_to_log_in(app: Application) {
         .assert_redirect_to("/login");
     app.put("/settings/password")
         .form([("password", "brand-new-password")])
+        .await
+        .assert_redirect_to("/login");
+    app.delete("/settings/account")
+        .form([("current_password", "password")])
         .await
         .assert_redirect_to("/login");
 }
@@ -104,6 +108,51 @@ async fn changing_the_password_needs_the_current_one(app: Application) -> larave
         .form([("email", user.email.as_str()), ("password", "brand-new-password")])
         .await
         .assert_authenticated_as(&user);
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn deleting_the_account_needs_the_current_password(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+
+    app.delete("/settings/account")
+        .acting_as(&user)
+        .from("/settings")
+        .form([("current_password", "wrong-password")])
+        .await
+        .assert_redirect_back_with_errors(&["current_password"]);
+
+    app.assert_database_has("users", json!({ "id": user.id })).await;
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn deleting_the_account_removes_everything_the_user_wrote(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let other = User::factory().create().await?;
+    let rating = create!(Rating::factory() { user: &user }).await?;
+    let others_rating = create!(Rating::factory() { user: &other }).await?;
+    create!(ReviewLike::factory() { user: &other, rating: &rating }).await?;
+    create!(ReviewComment::factory() { user: &other, rating: &rating }).await?;
+    create!(ReviewLike::factory() { user: &user, rating: &others_rating }).await?;
+    create!(ReviewComment::factory() { user: &user, rating: &others_rating }).await?;
+
+    app.delete("/settings/account")
+        .acting_as(&user)
+        .from("/settings")
+        .form([("current_password", "password")])
+        .await
+        .assert_redirect_to("/")
+        .assert_guest();
+
+    app.assert_database_missing("users", json!({ "id": user.id })).await;
+    app.assert_database_count("ratings", 1).await;
+    app.assert_database_has("ratings", json!({ "id": others_rating.id }))
+        .await;
+    app.assert_database_empty("review_likes").await;
+    app.assert_database_empty("review_comments").await;
 
     Ok(())
 }

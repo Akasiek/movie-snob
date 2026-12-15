@@ -18,6 +18,7 @@ pub fn routes(route: &mut Router) {
         route.get("/settings", settings::profile::edit);
         route.put("/settings/profile", settings::profile::update);
         route.put("/settings/password", settings::password::update);
+        route.delete("/settings/account", settings::account::destroy);
         route.put("/movies/{tmdb_id}/rating", ratings::update);
         route.delete("/movies/{tmdb_id}/rating", ratings::destroy);
         route.put("/ratings/{rating}/like", review_likes::update);
