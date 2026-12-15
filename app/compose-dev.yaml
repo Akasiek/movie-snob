@@ -1,0 +1,54 @@
+# Development. For production, use compose.yaml.
+services:
+    app:
+        build:
+            context: ./docker/rust
+            args:
+                WWWUSER: '${WWWUSER:-1000}'
+                WWWGROUP: '${WWWGROUP:-1000}'
+        image: movie-snob/dev
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        ports:
+            - '${APP_PORT:-8000}:8000'
+            - '${VITE_PORT:-5173}:5173'
+        environment:
+            # Real env vars win over .env, so the host .env stays usable outside Docker.
+            LARAVEL_SAIL: 1
+            SERVER_HOST: 0.0.0.0
+            SERVER_PORT: 8000
+            DATABASE_URL: 'postgres://postgres@pgsql/laravel'
+            # Inside the project mount, so the cache survives rebuilds and stays apart from host builds.
+            CARGO_HOME: /var/www/html/storage/docker/cargo
+            CARGO_TARGET_DIR: /var/www/html/storage/docker/target
+            # node_modules is shared with the host; auto-install here would relink it against a different store.
+            pnpm_config_verify_deps_before_run: 'false'
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - movie-snob
+        depends_on:
+            pgsql:
+                condition: service_healthy
+
+    pgsql:
+        image: 'postgres:19-alpine'
+        ports:
+            - '${FORWARD_DB_PORT:-5432}:5432'
+        environment:
+            POSTGRES_DB: laravel
+            POSTGRES_USER: postgres
+            # Matches the passwordless DATABASE_URL in .env.example. Dev only.
+            POSTGRES_HOST_AUTH_METHOD: trust
+        volumes:
+            - './storage/docker/pgsql:/var/lib/postgresql'
+        networks:
+            - movie-snob
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-q', '-d', 'laravel', '-U', 'postgres']
+            retries: 3
+            timeout: 5s
+
+networks:
+    movie-snob:
+        driver: bridge

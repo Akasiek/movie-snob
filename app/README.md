@@ -1,1 +1,40 @@
 # Movie Snob
+
+## Development
+
+```bash
+docker compose -f compose-dev.yaml up -d
+```
+
+Copy `.env.example` to `.env` and set `TMDB_TOKEN` first.
+
+## Production
+
+`compose.yaml` runs the app image from GHCR and Postgres. Each start runs pending migrations before the server starts.
+
+1. Create `.env` next to `compose.yaml`:
+
+    ```ini
+    DB_PASSWORD=a-long-random-password
+    TMDB_TOKEN=your-tmdb-read-access-token
+    # APP_URL=https://snob.example.com
+    # APP_PORT=8000
+    ```
+
+    `DB_PASSWORD` goes into the database URL as is, so keep it to letters, digits, `-` and `_`.
+
+2. Start it:
+
+    ```bash
+    docker compose up -d
+    ```
+
+On first start the app generates `APP_KEY` and saves it to `storage/app/.app_key` in the `storage` volume. It encrypts cookies and sessions, so back the volume up. If the key is lost, everyone has to log in again. To use your own key, set `APP_KEY` in the `app` service's `environment`.
+
+The app listens on `APP_PORT` (8000 by default) over plain HTTP. Put a reverse proxy with HTTPS in front of it, such as Caddy or nginx. The app trusts `X-Forwarded-*` headers only from private networks (`src/app.rs`), so a proxy on the same host or Docker network works without changes.
+
+Sessions and cache are stored in Postgres, and queued jobs run inline. The `Dockerfile` sets these defaults.
+
+### Publishing an image
+
+Pushing a `v*` tag to GitHub builds the image and publishes it to `ghcr.io/akasiek/movie-snob` (`.github/workflows/docker-publish.yml`).
