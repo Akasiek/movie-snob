@@ -30,5 +30,7 @@ pub async fn update(
     })
     .await?;
 
-    Ok(Redirect::back().with("status", "Username updated."))
+    inertia::flash("toast", "Username updated.")?;
+
+    Ok(Redirect::back())
 }
