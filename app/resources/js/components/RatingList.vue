@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import MoviePoster from '@/components/MoviePoster.vue';
 import Pagination from '@/components/Pagination.vue';
+import ReviewText from '@/components/ReviewText.vue';
 import SpoilerReview from '@/components/SpoilerReview.vue';
 import StarScore from '@/components/StarScore.vue';
 import type { Paginator, RatingCard } from '@/lib/ratings';
@@ -39,7 +40,7 @@ const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', 
             <time :datetime="rating.created_at" class="text-muted-foreground">{{ formatDate(rating.created_at) }}</time>
           </div>
           <SpoilerReview v-if="rating.review && rating.has_spoilers" :review="rating.review" />
-          <p v-else-if="rating.review" class="leading-relaxed whitespace-pre-line">{{ rating.review }}</p>
+          <ReviewText v-else-if="rating.review" :review="rating.review" />
         </div>
       </li>
     </ul>
