@@ -28,8 +28,19 @@ export type RatingCard = {
     has_spoilers: boolean;
     likes_count: number;
     liked: boolean;
+    comments_count: number;
     created_at: string;
 };
+
+export type Comment = {
+    id: number;
+    username: string;
+    body: string;
+    created_at: string;
+    updated_at: string;
+};
+
+export const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', { dateStyle: 'medium' });
 
 export type Paginator<T> = {
     current_page: number;

@@ -6,7 +6,7 @@ import Pagination from '@/components/Pagination.vue';
 import ReviewText from '@/components/ReviewText.vue';
 import SpoilerReview from '@/components/SpoilerReview.vue';
 import StarScore from '@/components/StarScore.vue';
-import type { Paginator, RatingCard } from '@/lib/ratings';
+import { formatDate, type Paginator, type RatingCard } from '@/lib/ratings';
 
 defineProps<{
   ratings: Paginator<RatingCard>;
@@ -14,8 +14,6 @@ defineProps<{
   showMovie?: boolean;
   showUser?: boolean;
 }>();
-
-const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', { dateStyle: 'medium' });
 </script>
 
 <template>
@@ -42,13 +40,12 @@ const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', 
           </div>
           <SpoilerReview v-if="rating.review && rating.has_spoilers" :review="rating.review" />
           <ReviewText v-else-if="rating.review" :review="rating.review" />
-          <LikeButton
-            v-if="rating.review"
-            :rating-id="rating.id"
-            :count="rating.likes_count"
-            :liked="rating.liked"
-            class="justify-self-start"
-          />
+          <div v-if="rating.review" class="flex items-center gap-4">
+            <LikeButton :rating-id="rating.id" :count="rating.likes_count" :liked="rating.liked" />
+            <Link :href="`/ratings/${rating.id}`" class="text-sm text-muted-foreground hover:text-foreground">
+              {{ rating.comments_count }} {{ rating.comments_count === 1 ? 'comment' : 'comments' }}
+            </Link>
+          </div>
         </div>
       </li>
     </ul>

@@ -1,12 +1,14 @@
+use laravel::auth::Auth;
 use laravel::auth::Authenticated;
 use laravel::db::Builder;
-use laravel::inertia;
+use laravel::inertia::{self, Page, props};
 use laravel::pagination::Paginator;
 use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::Serialize;
 
 use crate::http::handlers::movies::not_found_on_tmdb;
+use crate::http::handlers::review_comments;
 use crate::models::{Movie, Rating, ReviewLike, User};
 use crate::services::tmdb;
 
@@ -65,6 +67,7 @@ pub struct RatingCard {
     has_spoilers: bool,
     likes_count: u64,
     liked: bool,
+    comments_count: u64,
     created_at: Timestamp,
 }
 
@@ -79,22 +82,39 @@ impl From<Rating> for RatingCard {
             has_spoilers: rating.has_spoilers,
             likes_count: rating.likes.count(),
             liked: rating.likes.exists(),
+            comments_count: rating.comments.count(),
             created_at: rating.created_at,
         }
     }
 }
 
+pub async fn show(auth: Auth<User>, Params(rating_id): Params<u64>) -> laravel::Result<Page> {
+    let viewer = auth.user().await?;
+    let rating = with_card_data(Rating::query().filter(Rating::id.eq(rating_id)), viewer.as_ref())
+        .first_or_fail()
+        .await?;
+    let rating = RatingCard::from(rating);
+    let comments = review_comments::of_rating(rating_id).await?;
+
+    Ok(inertia::render("ratings/Show", props! { rating, comments }))
+}
+
 pub async fn latest(query: Builder<Rating>, viewer: Option<&User>) -> laravel::Result<Paginator<RatingCard>> {
-    // Guests get id 0, which matches no like; without `with_exists`, `exists()` would fall back to the count.
-    let viewer_id = viewer.map_or(0, |viewer| viewer.id);
-    let ratings = query
-        .with((Rating::user, Rating::movie))
-        .with_count(Rating::likes)
-        .with_exists(Rating::likes.query(|likes| likes.filter(ReviewLike::user_id.eq(viewer_id))))
+    let ratings = with_card_data(query, viewer)
         .order_by(Rating::created_at.desc())
         .order_by(Rating::id.desc())
         .paginate(10)
         .await?;
 
     Ok(ratings.map(RatingCard::from))
+}
+
+fn with_card_data(query: Builder<Rating>, viewer: Option<&User>) -> Builder<Rating> {
+    // Guests get id 0, which matches no like; without `with_exists`, `exists()` would fall back to the count.
+    let viewer_id = viewer.map_or(0, |viewer| viewer.id);
+
+    query
+        .with((Rating::user, Rating::movie))
+        .with_count((Rating::likes, Rating::comments))
+        .with_exists(Rating::likes.query(|likes| likes.filter(ReviewLike::user_id.eq(viewer_id))))
 }

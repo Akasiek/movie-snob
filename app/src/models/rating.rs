@@ -2,7 +2,7 @@ use laravel::db::Condition;
 use laravel::model::{BelongsTo, Faker, HasMany, IntoCreate, Relation, create, factory, model};
 use laravel::time::Timestamp;
 
-use crate::models::{Movie, ReviewLike, User};
+use crate::models::{Movie, ReviewComment, ReviewLike, User};
 
 #[model]
 pub struct Rating {
@@ -21,6 +21,8 @@ pub struct Rating {
     pub movie: BelongsTo<Movie>,
     #[has_many]
     pub likes: HasMany<ReviewLike>,
+    #[has_many]
+    pub comments: HasMany<ReviewComment>,
 }
 
 impl Rating {
