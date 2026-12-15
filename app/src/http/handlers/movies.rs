@@ -1,9 +1,11 @@
+use laravel::auth::Auth;
 use laravel::http::client;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use serde::Serialize;
 
-use crate::models::Movie;
+use crate::http::handlers::ratings;
+use crate::models::{Movie, Rating, User};
 use crate::services::tmdb::{self, CastMember, MovieDetails};
 
 #[laravel::query]
@@ -71,15 +73,49 @@ impl From<MovieDetails> for MoviePage {
     }
 }
 
-pub async fn show(Params(tmdb_id): Params<u64>) -> laravel::Result<Page> {
+pub async fn show(auth: Auth<User>, Params(tmdb_id): Params<u64>) -> laravel::Result<Page> {
     let details = tmdb::movie_details(tmdb_id).await.map_err(not_found_on_tmdb)?;
     Movie::refresh_if_stale(&details).await?;
     let movie = MoviePage::from(details);
+    let my_rating = own_rating(auth, tmdb_id).await?;
+    let stats = RatingStats::of_movie(tmdb_id).await?;
+    let ratings = ratings::latest(Rating::query().filter(Rating::of_movie(tmdb_id))).await?;
 
-    Ok(inertia::render("movies/Show", props! { movie }))
+    Ok(inertia::render(
+        "movies/Show",
+        props! { movie, my_rating, stats, ratings },
+    ))
 }
 
-fn not_found_on_tmdb(error: laravel::Error) -> laravel::Error {
+#[derive(Serialize)]
+struct RatingStats {
+    average: Option<f64>,
+    count: u64,
+}
+
+impl RatingStats {
+    async fn of_movie(tmdb_id: u64) -> laravel::Result<Self> {
+        let ratings = Rating::query().filter(Rating::of_movie(tmdb_id));
+
+        Ok(RatingStats {
+            average: ratings.clone().avg(Rating::score).await?,
+            count: ratings.count().await?,
+        })
+    }
+}
+
+async fn own_rating(auth: Auth<User>, tmdb_id: u64) -> laravel::Result<Option<Rating>> {
+    let Some(user) = auth.user().await? else {
+        return Ok(None);
+    };
+
+    Rating::query()
+        .filter(Rating::user_id.eq(user.id) & Rating::of_movie(tmdb_id))
+        .first()
+        .await
+}
+
+pub fn not_found_on_tmdb(error: laravel::Error) -> laravel::Error {
     let is_missing = matches!(
         error.downcast_ref::<client::Error>(),
         Some(client::Error::Status(response)) if response.status() == 404

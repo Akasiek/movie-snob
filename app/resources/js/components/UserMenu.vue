@@ -21,6 +21,9 @@ defineProps<{
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
       <DropdownMenuItem as-child>
+        <Link :href="`/u/${username}`">Profile</Link>
+      </DropdownMenuItem>
+      <DropdownMenuItem as-child>
         <Link href="/settings">Settings</Link>
       </DropdownMenuItem>
       <DropdownMenuSeparator />

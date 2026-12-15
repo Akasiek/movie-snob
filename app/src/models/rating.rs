@@ -1,0 +1,41 @@
+use laravel::db::Condition;
+use laravel::model::{BelongsTo, Faker, IntoCreate, Relation, create, factory, model};
+use laravel::time::Timestamp;
+
+use crate::models::{Movie, User};
+
+#[model]
+pub struct Rating {
+    pub id: u64,
+    pub user_id: u64,
+    pub movie_id: u64,
+    pub score: i16,
+    pub review: Option<String>,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+
+    #[belongs_to]
+    pub user: BelongsTo<User>,
+    #[belongs_to]
+    pub movie: BelongsTo<Movie>,
+}
+
+impl Rating {
+    pub fn of_movie(tmdb_id: u64) -> Condition {
+        Rating::movie.exists_where(Movie::tmdb_id.eq(tmdb_id))
+    }
+}
+
+#[factory(Rating)]
+pub struct RatingFactory;
+
+impl RatingFactory {
+    fn definition(fake: &mut Faker) -> impl IntoCreate<Rating> {
+        create!(Rating {
+            user: User::factory(),
+            movie: Movie::factory(),
+            score: fake.number(1..=10i16),
+            review: Some(fake.paragraph()),
+        })
+    }
+}

@@ -13,7 +13,6 @@ impl inertia::Middleware for HandleInertiaRequests {
 
         Ok(props! {
             name => laravel::config().app.name.clone(),
-            status => request.session().ok().and_then(|session| session.get::<String>("status")),
             auth => json!({ "user": username.map(|username| json!({ "username": username })) }),
         })
     }

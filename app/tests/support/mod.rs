@@ -1,3 +1,6 @@
+// Each test binary compiles this module and uses only some of the fixtures.
+#![allow(dead_code)]
+
 use serde_json::json;
 
 pub fn search_response() -> serde_json::Value {
