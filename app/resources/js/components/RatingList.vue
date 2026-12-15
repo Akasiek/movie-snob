@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import LikeButton from '@/components/LikeButton.vue';
 import MoviePoster from '@/components/MoviePoster.vue';
 import Pagination from '@/components/Pagination.vue';
 import ReviewText from '@/components/ReviewText.vue';
@@ -41,6 +42,13 @@ const formatDate = (date: string) => new Date(date).toLocaleDateString('en-US', 
           </div>
           <SpoilerReview v-if="rating.review && rating.has_spoilers" :review="rating.review" />
           <ReviewText v-else-if="rating.review" :review="rating.review" />
+          <LikeButton
+            v-if="rating.review"
+            :rating-id="rating.id"
+            :count="rating.likes_count"
+            :liked="rating.liked"
+            class="justify-self-start"
+          />
         </div>
       </li>
     </ul>

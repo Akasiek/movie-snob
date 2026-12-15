@@ -26,6 +26,8 @@ export type RatingCard = {
     score: number;
     review: string | null;
     has_spoilers: boolean;
+    likes_count: number;
+    liked: boolean;
     created_at: string;
 };
 

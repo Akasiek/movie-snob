@@ -3,6 +3,7 @@ pub mod password_reset_links;
 pub mod password_resets;
 pub mod ratings;
 pub mod registrations;
+pub mod review_likes;
 pub mod sessions;
 pub mod settings;
 pub mod users;

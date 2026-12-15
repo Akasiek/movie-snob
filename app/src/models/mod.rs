@@ -1,7 +1,9 @@
 mod movie;
 mod rating;
+mod review_like;
 mod user;
 
 pub use movie::{Movie, MovieFactory};
 pub use rating::{Rating, RatingFactory};
+pub use review_like::{ReviewLike, ReviewLikeFactory};
 pub use user::{User, UserFactory};

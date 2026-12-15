@@ -1,13 +1,15 @@
+use laravel::auth::Auth;
 use laravel::inertia::{self, Page, props};
 
 use crate::http::handlers::ratings;
-use crate::models::Rating;
+use crate::models::{Rating, User};
 use crate::services::tmdb;
 
 #[laravel::auth::page(home)]
-pub async fn show() -> laravel::Result<Page> {
+pub async fn show(auth: Auth<User>) -> laravel::Result<Page> {
     let trending = trending_movies().await;
-    let ratings = ratings::latest(Rating::query()).await?;
+    let viewer = auth.user().await?;
+    let ratings = ratings::latest(Rating::query(), viewer.as_ref()).await?;
 
     Ok(inertia::render("Welcome", props! { trending, ratings }))
 }

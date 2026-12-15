@@ -7,7 +7,7 @@ use laravel::time::Timestamp;
 use serde::Serialize;
 
 use crate::http::handlers::movies::not_found_on_tmdb;
-use crate::models::{Movie, Rating, User};
+use crate::models::{Movie, Rating, ReviewLike, User};
 use crate::services::tmdb;
 
 #[laravel::input(fills = Rating)]
@@ -63,6 +63,8 @@ pub struct RatingCard {
     score: i16,
     review: Option<String>,
     has_spoilers: bool,
+    likes_count: u64,
+    liked: bool,
     created_at: Timestamp,
 }
 
@@ -75,14 +77,20 @@ impl From<Rating> for RatingCard {
             score: rating.score,
             review: rating.review,
             has_spoilers: rating.has_spoilers,
+            likes_count: rating.likes.count(),
+            liked: rating.likes.exists(),
             created_at: rating.created_at,
         }
     }
 }
 
-pub async fn latest(query: Builder<Rating>) -> laravel::Result<Paginator<RatingCard>> {
+pub async fn latest(query: Builder<Rating>, viewer: Option<&User>) -> laravel::Result<Paginator<RatingCard>> {
+    // Guests get id 0, which matches no like; without `with_exists`, `exists()` would fall back to the count.
+    let viewer_id = viewer.map_or(0, |viewer| viewer.id);
     let ratings = query
         .with((Rating::user, Rating::movie))
+        .with_count(Rating::likes)
+        .with_exists(Rating::likes.query(|likes| likes.filter(ReviewLike::user_id.eq(viewer_id))))
         .order_by(Rating::created_at.desc())
         .order_by(Rating::id.desc())
         .paginate(10)

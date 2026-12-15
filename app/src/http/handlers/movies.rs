@@ -77,9 +77,10 @@ pub async fn show(auth: Auth<User>, Params(tmdb_id): Params<u64>) -> laravel::Re
     let details = tmdb::movie_details(tmdb_id).await.map_err(not_found_on_tmdb)?;
     Movie::refresh_if_stale(&details).await?;
     let movie = MoviePage::from(details);
-    let my_rating = own_rating(auth, tmdb_id).await?;
+    let viewer = auth.user().await?;
+    let my_rating = own_rating(viewer.as_ref(), tmdb_id).await?;
     let stats = RatingStats::of_movie(tmdb_id).await?;
-    let ratings = ratings::latest(Rating::query().filter(Rating::of_movie(tmdb_id))).await?;
+    let ratings = ratings::latest(Rating::query().filter(Rating::of_movie(tmdb_id)), viewer.as_ref()).await?;
 
     Ok(inertia::render(
         "movies/Show",
@@ -104,8 +105,8 @@ impl RatingStats {
     }
 }
 
-async fn own_rating(auth: Auth<User>, tmdb_id: u64) -> laravel::Result<Option<Rating>> {
-    let Some(user) = auth.user().await? else {
+async fn own_rating(viewer: Option<&User>, tmdb_id: u64) -> laravel::Result<Option<Rating>> {
+    let Some(user) = viewer else {
         return Ok(None);
     };
 

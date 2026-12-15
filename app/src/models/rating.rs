@@ -1,8 +1,8 @@
 use laravel::db::Condition;
-use laravel::model::{BelongsTo, Faker, IntoCreate, Relation, create, factory, model};
+use laravel::model::{BelongsTo, Faker, HasMany, IntoCreate, Relation, create, factory, model};
 use laravel::time::Timestamp;
 
-use crate::models::{Movie, User};
+use crate::models::{Movie, ReviewLike, User};
 
 #[model]
 pub struct Rating {
@@ -19,6 +19,8 @@ pub struct Rating {
     pub user: BelongsTo<User>,
     #[belongs_to]
     pub movie: BelongsTo<Movie>,
+    #[has_many]
+    pub likes: HasMany<ReviewLike>,
 }
 
 impl Rating {
