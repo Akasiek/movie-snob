@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
-import { useVModel } from '@vueuse/core';
+import { computed } from 'vue';
 import { cn } from 'cn';
 
 const props = defineProps<{
@@ -13,15 +13,18 @@ const emits = defineEmits<{
   (e: 'update:modelValue', payload: string | number): void;
 }>();
 
-const modelValue = useVModel(props, 'modelValue', emits, {
-  passive: true,
-  defaultValue: props.defaultValue,
-});
+// Without a v-model the browser owns the value, so Inertia's DOM form resets stick.
+const valueBinding = computed(() =>
+  props.modelValue === undefined ? { defaultValue: props.defaultValue } : { value: props.modelValue },
+);
+
+const onInput = (event: Event) => emits('update:modelValue', (event.target as HTMLTextAreaElement).value);
 </script>
 
 <template>
   <textarea
-    v-model="modelValue"
+    v-bind="valueBinding"
+    @input="onInput"
     data-slot="textarea"
     :class="
       cn(
