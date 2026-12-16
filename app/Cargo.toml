@@ -4,6 +4,8 @@ version = "1.2.0"
 edition = "2024"
 rust-version = "1.99"
 publish = false
+# Docker volumes (e.g. the root-owned Postgres data dir) must not be scanned by cargo's fingerprinting.
+exclude = ["storage"]
 
 # Keep `app` as the library name when renaming the package.
 [lib]
