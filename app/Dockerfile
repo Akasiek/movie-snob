@@ -44,6 +44,7 @@ ENV APP_ENV=production \
     SERVER_PORT=8000 \
     DB_CONNECTION=postgres \
     SESSION_DRIVER=database \
+    SESSION_ENCRYPT=true \
     CACHE_STORE=database \
     QUEUE_CONNECTION=sync
 EXPOSE 8000
