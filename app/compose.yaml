@@ -13,6 +13,11 @@ services:
             # shortcut: the password goes into the URL as is, so avoid @ : / in it; build it from DB_* vars if that bites.
             DATABASE_URL: 'postgres://snob:${DB_PASSWORD:?Set DB_PASSWORD}@pgsql/movie_snob'
             TMDB_TOKEN: '${TMDB_TOKEN:?Set TMDB_TOKEN}'
+            # Setting RESEND_API_KEY switches mail from the log to Resend. The sender's domain must be verified there.
+            MAIL_MAILER: '${RESEND_API_KEY:+resend}'
+            RESEND_API_KEY: '${RESEND_API_KEY:-}'
+            MAIL_FROM_ADDRESS: '${RESEND_API_KEY:+${MAIL_FROM_ADDRESS:?Set MAIL_FROM_ADDRESS}}'
+            MAIL_FROM_NAME: Movie Snob
         volumes:
             - storage:/app/storage
         depends_on:

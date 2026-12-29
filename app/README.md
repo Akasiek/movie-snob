@@ -31,6 +31,8 @@ Run `migrate` again whenever new migrations appear.
     TMDB_TOKEN=your-tmdb-read-access-token
     # APP_URL=https://snob.example.com
     # APP_PORT=8000
+    # RESEND_API_KEY=re_your-key
+    # MAIL_FROM_ADDRESS=noreply@example.com
     ```
 
     `DB_PASSWORD` goes into the database URL as is, so keep it to letters, digits, `-` and `_`.
@@ -46,6 +48,16 @@ On first start the app generates `APP_KEY` and saves it to `storage/app/.app_key
 The app listens on `APP_PORT` (8000 by default) over plain HTTP. Put a reverse proxy with HTTPS in front of it, such as Caddy or nginx. The app trusts `X-Forwarded-*` headers only from private networks (`src/app.rs`), so a proxy on the same host or Docker network works without changes.
 
 Sessions and cache are stored in Postgres, and queued jobs run inline. The `Dockerfile` sets these defaults.
+
+### Mail
+
+The app sends password reset links by email. Without `RESEND_API_KEY`, mail is only written to the container log, so users don't get the links, and anyone who can read the log can use them.
+
+To send real mail through [Resend](https://resend.com):
+
+1. Verify your domain in Resend and create an API key.
+2. Set `RESEND_API_KEY` and `MAIL_FROM_ADDRESS` (an address on that domain) in `.env`.
+3. Run `docker compose up -d` again.
 
 ### Administrators
 
