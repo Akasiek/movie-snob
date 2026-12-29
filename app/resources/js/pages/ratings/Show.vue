@@ -36,9 +36,9 @@ const movieUrl = `/movies/${props.rating.movie.tmdb_id}`;
       </div>
     </header>
 
-    <div v-if="rating.review" class="grid gap-4">
-      <SpoilerReview v-if="rating.has_spoilers" :review="rating.review" />
-      <p v-else class="leading-relaxed whitespace-pre-line">{{ rating.review }}</p>
+    <div class="grid gap-4">
+      <SpoilerReview v-if="rating.review && rating.has_spoilers" :review="rating.review" />
+      <p v-else-if="rating.review" class="leading-relaxed whitespace-pre-line">{{ rating.review }}</p>
       <div class="flex items-center gap-4">
         <LikeButton :rating-id="rating.id" :count="rating.likes_count" :liked="rating.liked" />
         <Link
@@ -48,12 +48,12 @@ const movieUrl = `/movies/${props.rating.movie.tmdb_id}`;
           as="button"
           class="text-sm text-destructive underline-offset-4 hover:underline"
         >
-          Delete review
+          Delete rating
         </Link>
       </div>
     </div>
 
-    <MovieSection v-if="rating.review" :title="`Comments (${comments.length})`">
+    <MovieSection :title="`Comments (${comments.length})`">
       <ul v-if="comments.length" class="mt-2 grid gap-6">
         <CommentItem v-for="comment in comments" :key="comment.id" :comment="comment" />
       </ul>

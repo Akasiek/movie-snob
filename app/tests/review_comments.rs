@@ -66,17 +66,18 @@ async fn users_can_comment_on_a_review(app: Application) -> laravel::Result<()> 
 }
 
 #[laravel::test]
-async fn ratings_without_a_review_cannot_be_commented_on(app: Application) -> laravel::Result<()> {
+async fn ratings_without_a_review_can_be_commented_on(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let rating = create!(Rating::factory() { review: None::<String> }).await?;
 
     app.post(format!("/ratings/{}/comments", rating.id))
         .acting_as(&user)
+        .from("/")
         .form([("body", "Hi")])
         .await
-        .assert_not_found();
+        .assert_redirect_back_without_errors();
 
-    app.assert_database_empty("review_comments").await;
+    app.assert_database_count("review_comments", 1).await;
 
     Ok(())
 }

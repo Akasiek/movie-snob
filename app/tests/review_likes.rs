@@ -38,16 +38,17 @@ async fn users_can_like_a_review_once(app: Application) -> laravel::Result<()> {
 }
 
 #[laravel::test]
-async fn ratings_without_a_review_cannot_be_liked(app: Application) -> laravel::Result<()> {
+async fn ratings_without_a_review_can_be_liked(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let rating = create!(Rating::factory() { review: None::<String> }).await?;
 
     app.put(format!("/ratings/{}/like", rating.id))
         .acting_as(&user)
+        .from("/")
         .await
-        .assert_not_found();
+        .assert_redirect_back_without_errors();
 
-    app.assert_database_empty("review_likes").await;
+    app.assert_database_count("review_likes", 1).await;
 
     Ok(())
 }

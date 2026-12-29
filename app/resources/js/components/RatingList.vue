@@ -40,7 +40,7 @@ defineProps<{
           </div>
           <SpoilerReview v-if="rating.review && rating.has_spoilers" :review="rating.review" />
           <ReviewText v-else-if="rating.review" :review="rating.review" />
-          <div v-if="rating.review" class="flex items-center gap-4">
+          <div class="flex items-center gap-4">
             <LikeButton :rating-id="rating.id" :count="rating.likes_count" :liked="rating.liked" />
             <Link :href="`/ratings/${rating.id}`" class="text-sm text-muted-foreground hover:text-foreground">
               {{ rating.comments_count }} {{ rating.comments_count === 1 ? 'comment' : 'comments' }}

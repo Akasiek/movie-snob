@@ -5,10 +5,6 @@ use laravel::prelude::*;
 use crate::models::{Rating, ReviewLike, User};
 
 pub async fn update(Authenticated(user): Authenticated<User>, rating: Rating) -> laravel::Result<Redirect> {
-    if rating.review.is_none() {
-        return Err(laravel::abort(404));
-    }
-
     ReviewLike::first_or_create(
         ReviewLike::user_id.eq(user.id) & ReviewLike::rating_id.eq(rating.id),
         create!(ReviewLike {

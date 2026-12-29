@@ -19,10 +19,6 @@ pub async fn store(
     rating: Rating,
     Valid(form): Valid<CommentForm>,
 ) -> laravel::Result<Redirect> {
-    if rating.review.is_none() {
-        return Err(laravel::abort(404));
-    }
-
     create!(ReviewComment {
         user: &user,
         rating: &rating,

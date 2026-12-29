@@ -37,7 +37,7 @@ Sessions and cache are stored in Postgres, and queued jobs run inline. The `Dock
 
 ### Administrators
 
-Administrators can delete any review or comment. The role is granted only from the console:
+Administrators can delete any rating or comment. The role is granted only from the console:
 
 ```bash
 docker compose run --rm app users:admin user@example.com
