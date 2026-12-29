@@ -12,6 +12,7 @@ const props = defineProps<{
 const page = usePage();
 const editing = ref(false);
 const isOwn = computed(() => page.props.auth.user?.username === props.comment.username);
+const canDelete = computed(() => isOwn.value || page.props.auth.user?.is_admin);
 const url = computed(() => `/comments/${props.comment.id}`);
 </script>
 
@@ -34,8 +35,8 @@ const url = computed(() => `/comments/${props.comment.id}`);
     />
     <p v-else class="leading-relaxed whitespace-pre-line">{{ comment.body }}</p>
 
-    <div v-if="isOwn && !editing" class="flex gap-3">
-      <Button variant="link" size="sm" class="h-auto p-0" @click="editing = true">Edit</Button>
+    <div v-if="canDelete && !editing" class="flex gap-3">
+      <Button v-if="isOwn" variant="link" size="sm" class="h-auto p-0" @click="editing = true">Edit</Button>
       <Link
         :href="url"
         method="delete"

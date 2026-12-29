@@ -5,6 +5,7 @@ pub mod ratings;
 pub mod registrations;
 pub mod review_comments;
 pub mod review_likes;
+pub mod reviews;
 pub mod sessions;
 pub mod settings;
 pub mod users;

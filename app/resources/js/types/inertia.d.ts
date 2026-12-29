@@ -3,7 +3,7 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
-            auth: { user: { username: string } | null };
+            auth: { user: { username: string; is_admin: boolean } | null };
         };
         flashDataType: {
             toast?: string;

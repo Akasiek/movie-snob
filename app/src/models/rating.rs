@@ -1,3 +1,4 @@
+use laravel::auth::policy;
 use laravel::db::Condition;
 use laravel::model::{BelongsTo, Faker, HasMany, IntoCreate, Relation, create, factory, model};
 use laravel::time::Timestamp;
@@ -28,6 +29,15 @@ pub struct Rating {
 impl Rating {
     pub fn of_movie(tmdb_id: u64) -> Condition {
         Rating::movie.exists_where(Movie::tmdb_id.eq(tmdb_id))
+    }
+}
+
+pub struct RatingPolicy;
+
+#[policy]
+impl RatingPolicy {
+    pub fn delete(user: &User, rating: &Rating) -> bool {
+        user.is_admin || user.id == rating.user_id
     }
 }
 

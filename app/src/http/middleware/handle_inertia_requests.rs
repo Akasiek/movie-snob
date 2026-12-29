@@ -9,11 +9,11 @@ pub struct HandleInertiaRequests;
 impl inertia::Middleware for HandleInertiaRequests {
     async fn share(&self, request: &Request) -> laravel::Result<Props> {
         let user: Option<User> = request.user().await?;
-        let username = user.map(|user| user.username);
+        let user = user.map(|user| json!({ "username": user.username, "is_admin": user.is_admin }));
 
         Ok(props! {
             name => laravel::config().app.name.clone(),
-            auth => json!({ "user": username.map(|username| json!({ "username": username })) }),
+            auth => json!({ "user": user }),
         })
     }
 

@@ -39,7 +39,18 @@ const movieUrl = `/movies/${props.rating.movie.tmdb_id}`;
     <div v-if="rating.review" class="grid gap-4">
       <SpoilerReview v-if="rating.has_spoilers" :review="rating.review" />
       <p v-else class="leading-relaxed whitespace-pre-line">{{ rating.review }}</p>
-      <LikeButton :rating-id="rating.id" :count="rating.likes_count" :liked="rating.liked" class="justify-self-start" />
+      <div class="flex items-center gap-4">
+        <LikeButton :rating-id="rating.id" :count="rating.likes_count" :liked="rating.liked" />
+        <Link
+          v-if="page.props.auth.user?.is_admin"
+          :href="`/ratings/${rating.id}`"
+          method="delete"
+          as="button"
+          class="text-sm text-destructive underline-offset-4 hover:underline"
+        >
+          Delete review
+        </Link>
+      </div>
     </div>
 
     <MovieSection v-if="rating.review" :title="`Comments (${comments.length})`">

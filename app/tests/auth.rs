@@ -189,7 +189,7 @@ async fn usernames_are_unique_regardless_of_case(app: Application) -> laravel::R
 }
 
 #[laravel::test]
-async fn pages_share_only_the_username_of_the_logged_in_user(app: Application) -> laravel::Result<()> {
+async fn pages_share_only_the_username_and_role_of_the_logged_in_user(app: Application) -> laravel::Result<()> {
     let user = create!(User::factory() { username: "snob" }).await?;
 
     app.get("/")
@@ -197,6 +197,7 @@ async fn pages_share_only_the_username_of_the_logged_in_user(app: Application) -
         .await
         .assert_inertia()
         .equals("auth.user.username", "snob")
+        .equals("auth.user.is_admin", false)
         .missing("auth.user.email");
 
     app.get("/")

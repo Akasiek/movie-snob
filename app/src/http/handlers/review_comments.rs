@@ -5,7 +5,7 @@ use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::Serialize;
 
-use crate::models::{Rating, ReviewComment, User};
+use crate::models::{Rating, ReviewComment, ReviewCommentPolicy, User};
 
 #[laravel::input(fills = ReviewComment)]
 #[validate(authenticated)]
@@ -39,7 +39,7 @@ pub async fn update(
     mut comment: ReviewComment,
     Valid(form): Valid<CommentForm>,
 ) -> laravel::Result<Redirect> {
-    ensure_owner(&user, &comment)?;
+    user.authorize(ReviewCommentPolicy::update, &comment).await?;
     update!(comment { ..form }).await?;
     inertia::flash("toast", "Comment updated.")?;
 
@@ -47,19 +47,11 @@ pub async fn update(
 }
 
 pub async fn destroy(Authenticated(user): Authenticated<User>, comment: ReviewComment) -> laravel::Result<Redirect> {
-    ensure_owner(&user, &comment)?;
+    user.authorize(ReviewCommentPolicy::delete, &comment).await?;
     comment.delete().await?;
     inertia::flash("toast", "Comment deleted.")?;
 
     Ok(Redirect::back())
-}
-
-fn ensure_owner(user: &User, comment: &ReviewComment) -> laravel::Result<()> {
-    if comment.user_id == user.id {
-        Ok(())
-    } else {
-        Err(laravel::abort(403))
-    }
 }
 
 /// Only the username leaves the server; `User` would also serialize the email.

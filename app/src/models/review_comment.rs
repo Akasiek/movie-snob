@@ -1,3 +1,4 @@
+use laravel::auth::policy;
 use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
@@ -16,6 +17,19 @@ pub struct ReviewComment {
     pub user: BelongsTo<User>,
     #[belongs_to]
     pub rating: BelongsTo<Rating>,
+}
+
+pub struct ReviewCommentPolicy;
+
+#[policy]
+impl ReviewCommentPolicy {
+    pub fn update(user: &User, comment: &ReviewComment) -> bool {
+        user.id == comment.user_id
+    }
+
+    pub fn delete(user: &User, comment: &ReviewComment) -> bool {
+        user.is_admin || user.id == comment.user_id
+    }
 }
 
 #[factory(ReviewComment)]

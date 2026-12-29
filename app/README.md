@@ -35,6 +35,16 @@ The app listens on `APP_PORT` (8000 by default) over plain HTTP. Put a reverse p
 
 Sessions and cache are stored in Postgres, and queued jobs run inline. The `Dockerfile` sets these defaults.
 
+### Administrators
+
+Administrators can delete any review or comment. The role is granted only from the console:
+
+```bash
+docker compose run --rm app users:admin user@example.com
+```
+
+Add `--revoke` to take it away.
+
 ### Publishing an image
 
 Pushing a `v*` tag to GitHub builds the image and publishes it to `ghcr.io/akasiek/movie-snob` (`.github/workflows/docker-publish.yml`).
