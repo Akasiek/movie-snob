@@ -1,0 +1,27 @@
+laravel-rust-docs:
+  type: Web
+  title: "Laravel for Rust 0.3: dokumentacja dołączona do pakietu laravel-rust"
+  date: 2026
+  url: https://docs.rs/crate/laravel-rust/0.3.0
+
+inertia-docs:
+  type: Web
+  title: "Inertia.js: The Protocol"
+  url: https://inertiajs.com/the-protocol
+
+vue-docs:
+  type: Web
+  title: "Vue.js: Security"
+  url: https://vuejs.org/guide/best-practices/security
+
+tmdb-docs:
+  type: Web
+  title: The Movie Database API
+  author: TMDB
+  url: https://developer.themoviedb.org/docs
+
+postgres-docs:
+  type: Web
+  title: "PostgreSQL Documentation: Constraints"
+  author: PostgreSQL Global Development Group
+  url: https://www.postgresql.org/docs/current/ddl-constraints.html
