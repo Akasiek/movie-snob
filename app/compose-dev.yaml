@@ -15,6 +15,10 @@ services:
         environment:
             # Real env vars win over .env, so the host .env stays usable outside Docker.
             LARAVEL_SAIL: 1
+            APP_ENV: local
+            APP_DEBUG: 'true'
+            SESSION_DRIVER: database
+            CACHE_STORE: database
             SERVER_HOST: 0.0.0.0
             SERVER_PORT: 8000
             DATABASE_URL: 'postgres://postgres@pgsql/laravel'
@@ -38,7 +42,7 @@ services:
         environment:
             POSTGRES_DB: laravel
             POSTGRES_USER: postgres
-            # Matches the passwordless DATABASE_URL in .env.example. Dev only.
+            # Matches the passwordless default URL in src/config/database.rs. Dev only.
             POSTGRES_HOST_AUTH_METHOD: trust
         volumes:
             # A named volume: a root-owned data folder in the project breaks Cargo's package scan.

@@ -2,11 +2,23 @@
 
 ## Development
 
-```bash
-docker compose -f compose-dev.yaml up -d
-```
+1. Copy `.env.example` to `.env` and set `TMDB_TOKEN`.
 
-Copy `.env.example` to `.env` and set `TMDB_TOKEN` first.
+2. On a fresh copy, install the frontend packages, generate `APP_KEY` and create the tables:
+
+    ```bash
+    docker compose -f compose-dev.yaml run --rm app pnpm install
+    docker compose -f compose-dev.yaml run --rm app cargo run -- key:generate
+    docker compose -f compose-dev.yaml run --rm app cargo run -- migrate
+    ```
+
+3. Start it:
+
+    ```bash
+    docker compose -f compose-dev.yaml up -d
+    ```
+
+Run `migrate` again whenever new migrations appear.
 
 ## Production
 
